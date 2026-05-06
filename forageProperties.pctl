@@ -1,0 +1,15 @@
+const int x;
+
+// probability that the target is returned to base within X steps
+P=? [ F<=500 (target_status=2) ]
+
+// all non-faulty robots reach done state
+P=? [ F ((!R1_FAULTY => r1_s=3) & (!R2_FAULTY => r2_s=3) & (!R3_FAULTY => r3_s=3)) ]
+
+// probability that at least one robot successfully returns the target
+P=? [ F (target_status=2) ]
+
+//number of steps to complete task
+R{"steps"}=? [ F target_status=2 ]
+
+P=? [ F<=x (target_status=2) ]
